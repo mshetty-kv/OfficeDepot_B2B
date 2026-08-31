@@ -1,0 +1,173 @@
+<template>
+  <div class="od-login">
+    <!-- Header: logo panel + branded navy band -->
+    <header class="od-header">
+      <div class="od-header__logo">
+        <template lwc:if={resolvedLogoUrl}>
+          <img
+            src={resolvedLogoUrl}
+            alt={logoAltText}
+            class="od-header__logo-img"
+            data-id="logo-image"
+            onerror={handleLogoError}
+          />
+        </template>
+        <template lwc:else>
+          <span class="od-logo-fallback">
+            <span class="od-logo-fallback__office">Office</span>
+            <span class="od-logo-fallback__depot">DEPOT</span>
+            <span class="od-logo-fallback__sub">NEGOCIOS</span>
+          </span>
+        </template>
+      </div>
+      <div class="od-header__band" aria-hidden="true"></div>
+    </header>
+
+    <!-- Body: form panel + welcome panel -->
+    <div class="od-body" style={heroStyle}>
+      <div class="od-body__overlay" aria-hidden="true"></div>
+
+      <div class="od-body__inner">
+        <section class="od-form-panel">
+          <h1 class="od-form-panel__title">Inicia sesión</h1>
+
+          <div class="od-card">
+            <form class="od-form" onsubmit={handleSubmit} novalidate>
+              <!-- Email -->
+              <div class="od-field">
+                <label class="od-field__label" for="od-email">
+                  <abbr class="od-field__required" title="obligatorio">*</abbr
+                  >Correo electrónico
+                </label>
+                <input
+                  id="od-email"
+                  data-id="email"
+                  class={emailInputClass}
+                  type="email"
+                  name="email"
+                  autocomplete="username"
+                  inputmode="email"
+                  value={email}
+                  aria-required="true"
+                  aria-invalid={emailAriaInvalid}
+                  aria-describedby="od-email-error"
+                  onchange={handleEmailChange}
+                  oninput={handleEmailChange}
+                />
+                <p
+                  id="od-email-error"
+                  data-id="email-error"
+                  class="od-field__error"
+                  role="alert"
+                >
+                  <template lwc:if={emailError}>{emailError}</template>
+                </p>
+              </div>
+
+              <!-- Password -->
+              <div class="od-field">
+                <label class="od-field__label" for="od-password">
+                  <abbr class="od-field__required" title="obligatorio">*</abbr
+                  >Contraseña
+                </label>
+                <div class="od-field__control">
+                  <input
+                    id="od-password"
+                    data-id="password"
+                    class={passwordInputClass}
+                    type={passwordType}
+                    name="password"
+                    autocomplete="current-password"
+                    value={password}
+                    aria-required="true"
+                    aria-invalid={passwordAriaInvalid}
+                    aria-describedby="od-password-error"
+                    onchange={handlePasswordChange}
+                    oninput={handlePasswordChange}
+                  />
+                  <button
+                    type="button"
+                    class="od-field__toggle"
+                    aria-label={passwordToggleLabel}
+                    aria-pressed={passwordVisible}
+                    title={passwordToggleLabel}
+                    onclick={handleTogglePassword}
+                  >
+                    <template lwc:if={passwordVisible}>
+                      <svg
+                        viewBox="0 0 24 24"
+                        focusable="false"
+                        aria-hidden="true"
+                      >
+                        <path
+                          d="M12 5c-5 0-9.27 3.11-11 7 1.73 3.89 6 7 11 7s9.27-3.11 11-7c-1.73-3.89-6-7-11-7zm0 12a5 5 0 1 1 0-10 5 5 0 0 1 0 10zm0-8a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"
+                        />
+                      </svg>
+                    </template>
+                    <template lwc:else>
+                      <svg
+                        viewBox="0 0 24 24"
+                        focusable="false"
+                        aria-hidden="true"
+                      >
+                        <path
+                          d="M12 5c-5 0-9.27 3.11-11 7a12.6 12.6 0 0 0 4.06 4.72L2.4 19.4l1.41 1.41 16.9-16.9L19.3 2.5l-2.62 2.62A12.2 12.2 0 0 0 12 5zm0 12c-5 0-9.27-3.11-11-7a12.6 12.6 0 0 1 2.3-3.1l3.2 3.2a5 5 0 0 0 6.9 6.9l1.6 1.6A12.4 12.4 0 0 1 12 17zm10.99-5c-1.1-2.47-3.2-4.53-5.83-5.77l-2.2 2.2A5 5 0 0 1 12 17l-1.2 1.2c.39.05.79.08 1.2.08 5 0 9.27-3.11 11-7z"
+                        />
+                      </svg>
+                    </template>
+                  </button>
+                </div>
+                <p
+                  id="od-password-error"
+                  data-id="password-error"
+                  class="od-field__error"
+                  role="alert"
+                >
+                  <template lwc:if={passwordError}>{passwordError}</template>
+                </p>
+              </div>
+
+              <!-- Authentication / service error -->
+              <template lwc:if={formError}>
+                <div class="od-form__error" role="alert">{formError}</div>
+              </template>
+
+              <button type="submit" class="od-submit" disabled={submitDisabled}>
+                <template lwc:if={loading}>Iniciando sesión…</template>
+                <template lwc:else>Inicia sesión</template>
+              </button>
+
+              <a
+                class="od-link od-link--forgot"
+                href={forgotPasswordUrl}
+                onclick={handleForgotPassword}
+              >
+                ¿Olvidaste tu contraseña?
+              </a>
+
+              <p class="od-form__prompt">
+                ¿Todavía no conoces Office Depot Negocios?
+              </p>
+
+              <a
+                class="od-link od-link--learn"
+                href={learnMoreUrl}
+                onclick={handleLearnMore}
+              >
+                Conoce más
+              </a>
+            </form>
+          </div>
+        </section>
+
+        <section class="od-welcome">
+          <h2 class="od-welcome__title">Bienvenido</h2>
+          <p class="od-welcome__text">
+            Inicia sesión y aprovecha los beneficios que tenemos para tu empresa
+            o negocio.
+          </p>
+        </section>
+      </div>
+    </div>
+  </div>
+</template>

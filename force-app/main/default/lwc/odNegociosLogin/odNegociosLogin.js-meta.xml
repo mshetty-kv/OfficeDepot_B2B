@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>67.0</apiVersion>
+    <isExposed>true</isExposed>
+    <masterLabel>Office Depot Negocios Login</masterLabel>
+    <description
+  >B2B login form with Office Depot Negocios branding.</description>
+    <targets>
+        <target>lightningCommunity__Page</target>
+        <target>lightningCommunity__Default</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightningCommunity__Default">
+            <property
+        name="logoImage"
+        type="ContentReference"
+        filter="Image"
+        label="Logo (CMS image)"
+        description="Pick or upload the Office Depot Negocios logo in the CMS/asset library. Leave empty to use the built-in text logo."
+      />
+            <property
+        name="logoAltText"
+        type="String"
+        label="Logo Alt Text"
+        default="Office Depot Negocios"
+      />
+            <property
+        name="heroImage"
+        type="ContentReference"
+        filter="Image"
+        label="Background Image (CMS image)"
+        description="Pick or upload the welcome background image in the CMS/asset library."
+      />
+            <property
+        name="forgotPasswordUrl"
+        type="String"
+        label="Forgot Password URL"
+        default="/forgot-password"
+      />
+            <property
+        name="learnMoreUrl"
+        type="String"
+        label="Learn More URL"
+        default="/conoce-mas"
+      />
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>
